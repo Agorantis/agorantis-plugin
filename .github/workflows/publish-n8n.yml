@@ -1,0 +1,24 @@
+# Publishes the n8n node to npm from GitHub with a provenance statement, which n8n needs to verify a community node.
+# Runs only when started by hand (Actions, "Publish n8n node", Run workflow). Uses npm trusted publishing: no npm token
+# is stored here; npm trusts this repository and this workflow file, set once on npmjs.com.
+name: Publish n8n node
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: n8n-nodes-agorantis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: node --test
+      - run: npm publish --provenance --access public
