@@ -1,6 +1,6 @@
 // Agorantis node (declarative): two read-only operations against api.agorantis.com. Every price comes with its proof
 // link and check time; stores are ordered by price and check time only, never for money.
-import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 
 export class Agorantis implements INodeType {
 	description: INodeTypeDescription = {
@@ -12,8 +12,9 @@ export class Agorantis implements INodeType {
 		subtitle: '={{$parameter["operation"]}}',
 		description: 'Product prices and stock at stores, each with its proof and check time',
 		defaults: { name: 'Agorantis' },
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
+		usableAsTool: true,
 		credentials: [{ name: 'agorantisApi', required: true }],
 		requestDefaults: {
 			baseURL: 'https://api.agorantis.com',
@@ -36,7 +37,7 @@ export class Agorantis implements INodeType {
 					{
 						name: 'Price at a Store',
 						value: 'priceAt',
-						action: "Get a product's price at one store",
+						action: 'Get the price at one store',
 						routing: { request: { method: 'POST', url: '/v1/price-at' } },
 					},
 				],
