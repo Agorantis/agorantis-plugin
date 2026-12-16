@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { Agorantis } = require("./nodes/Agorantis/Agorantis.node.js");
-const { AgorantisApi } = require("./credentials/AgorantisApi.credentials.js");
+const { Agorantis } = require("./dist/nodes/Agorantis/Agorantis.node.js");
+const { AgorantisApi } = require("./dist/credentials/AgorantisApi.credentials.js");
 const pkg = require("./package.json");
 
 test("node has only the two read-only operations", () => {
