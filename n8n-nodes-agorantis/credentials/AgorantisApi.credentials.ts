@@ -1,6 +1,12 @@
 // The Agorantis secret key (agx_...), made at agorantis.com/developers. n8n stores it encrypted; it is sent only as a
 // Bearer header to api.agorantis.com.
-import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type {
+	IAuthenticateGeneric,
+	ICredentialTestRequest,
+	ICredentialType,
+	Icon,
+	INodeProperties,
+} from 'n8n-workflow';
 
 export class AgorantisApi implements ICredentialType {
 	name = 'agorantisApi';
@@ -8,6 +14,8 @@ export class AgorantisApi implements ICredentialType {
 	displayName = 'Agorantis API';
 
 	documentationUrl = 'https://agorantis.com/developers';
+
+	icon: Icon = 'file:../nodes/Agorantis/agorantis.svg';
 
 	properties: INodeProperties[] = [
 		{

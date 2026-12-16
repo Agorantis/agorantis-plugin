@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-agorantis",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Agorantis for n8n: a product's cheapest in-stock prices across a country's stores, or its price at one store, each with its proof and check time.",
   "keywords": [
     "n8n-community-node-package",
